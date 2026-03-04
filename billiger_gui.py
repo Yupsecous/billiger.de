@@ -17,7 +17,7 @@ else:
     _APP_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, _APP_DIR)
 
-from billiger_price_checker import BilligerPriceChecker, _save_excel  # noqa: E402
+from billiger_price_checker import BilligerPriceChecker, _save_excel, read_excel_smart  # noqa: E402
 
 
 class BilligerGUI:
@@ -156,22 +156,10 @@ class BilligerGUI:
             interval = int(self.save_interval.get())
 
             self._log(f"Reading {input_file}")
-            df = pd.read_excel(input_file, dtype=str)
+            df, ean_col = read_excel_smart(input_file)
             total = len(df)
             self._log(f"Total rows: {total}")
-
-            ean_col = None
-            for col in df.columns:
-                if any(k in col.lower() for k in ("ean", "gtin")):
-                    ean_col = col
-                    break
-            if ean_col is None:
-                ean_col = df.columns[0]
             self._log(f"EAN column: {ean_col}")
-
-            to_drop = [c for c in df.columns if "unnamed" in c.lower() or c.strip() == ""]
-            if to_drop:
-                df.drop(columns=to_drop, inplace=True)
 
             for col in ("billiger", "eBay", "Timestamp", "Status"):
                 if col not in df.columns:

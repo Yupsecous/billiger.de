@@ -1,4 +1,3 @@
 ([('BilligerPriceChecker',
-   '/Users/hydrogen/Documents/untitled '
-   'folder/billiger/dist/BilligerPriceChecker',
+   '/Users/frankoesterwind/Downloads/billiger/billiger_price/dist/BilligerPriceChecker',
    'EXECUTABLE')],)
